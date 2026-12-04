@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.argandona.tiendaropa.controller.PrendasController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <!-- FORMULARIO CREAR / ACTUALIZAR -->
+        <GridPane hgap="10.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="100.0" />
+                <ColumnConstraints prefWidth="250.0" />
+                <ColumnConstraints prefWidth="100.0" />
+                <ColumnConstraints prefWidth="250.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+            <children>
+                <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtDescripcion" promptText="Ej: Polera algodón" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Precio:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField fx:id="txtPrecio" promptText="Ej: 9000.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <Label text="Stock:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtStock" promptText="Ej: 25" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <CheckBox fx:id="chkTemporada" text="¿Es de temporada?" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+
+                <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <ComboBox fx:id="cmbTipo" prefWidth="250.0" promptText="Selecciona tipo" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label fx:id="lblOpcion" text="Opción:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <ComboBox fx:id="cmbOpcion" prefWidth="250.0" promptText="Selecciona opción" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                <CheckBox fx:id="chkEspecial" text="Atributo especial" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </children>
+        </GridPane>
+
+        <!-- BUSCAR POR ID -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Buscar por ID:" />
+                <TextField fx:id="txtBuscarId" prefWidth="100.0" promptText="Ej: 1" />
+                <Button fx:id="btnBuscar" onAction="#buscarPorId" text="Buscar" />
+            </children>
+        </HBox>
+
+        <!-- BOTONES DE ACCIÓN -->
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Label fx:id="lblModo" style="-fx-font-weight: bold;" text="Modo: Nueva Prenda" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnLimpiar" onAction="#limpiarFormulario" text="Limpiar / Nuevo" />
+                <Button fx:id="btnGuardar" onAction="#guardarPrenda" style="-fx-base: #2b579a; -fx-text-fill: white;" text="Guardar Prenda" />
+                <Button fx:id="btnActualizar" disable="true" onAction="#actualizarPrenda" style="-fx-base: #e69500; -fx-text-fill: white;" text="Actualizar Prenda" />
+                <Button fx:id="btnEliminar" disable="true" onAction="#eliminarPrenda" style="-fx-base: red; -fx-text-fill: white;" text="Eliminar Prenda" />
+            </children>
+        </HBox>
+
+        <!-- TABLA DE PRENDAS -->
+        <TableView fx:id="tablePrendas" prefHeight="350.0" prefWidth="800.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                <TableColumn fx:id="colDescripcion" prefWidth="200.0" text="Descripción" />
+                <TableColumn fx:id="colTipo" prefWidth="190.0" text="Tipo / Detalle" />
+                <TableColumn fx:id="colStock" prefWidth="60.0" text="Stock" />
+                <TableColumn fx:id="colPrecio" prefWidth="90.0" text="Precio" />
+                <TableColumn fx:id="colTemporada" prefWidth="90.0" text="¿Temporada?" />
+                <TableColumn fx:id="colPrecioFinal" prefWidth="100.0" text="Precio Final" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>
